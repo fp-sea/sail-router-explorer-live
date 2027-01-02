@@ -1,0 +1,608 @@
+{
+ "from": "2026-08-01",
+ "until": "2027-10-02",
+ "months": [
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11",
+  "2026-12",
+  "2027-01",
+  "2027-02",
+  "2027-03",
+  "2027-04",
+  "2027-05",
+  "2027-06",
+  "2027-07",
+  "2027-08",
+  "2027-09",
+  "2027-10"
+ ],
+ "source": "NOAA CO-OPS current prediction stations (mdapi stations.json?type=currentpredictions)",
+ "note": "Predictions (datagetter product=currents_predictions, interval=MAX_SLACK) stored per month in currents/: [minutes from the month's start, knots (flood +), s/f/e]. Harmonic/subordinate tidal predictions: no wind or river effects.",
+ "use": "salish-sea",
+ "stations": [
+  {
+   "id": "PUG1726",
+   "name": "Strait of Georgia, 4.5 nm SW of Point Roberts",
+   "lat": 48.93889,
+   "lon": -123.16513,
+   "type": "H",
+   "bin": 11,
+   "flood": 332,
+   "ebb": 129
+  },
+  {
+   "id": "PUG1714",
+   "name": "Patos Island Light, 1.4 nm west of",
+   "lat": 48.77313,
+   "lon": -123.00579,
+   "type": "H",
+   "bin": 16,
+   "flood": 45,
+   "ebb": 209
+  },
+  {
+   "id": "PUG1713",
+   "name": "Patos Island, south of Toe Point",
+   "lat": 48.77206,
+   "lon": -122.9337,
+   "type": "H",
+   "bin": 10,
+   "flood": 54,
+   "ebb": 188
+  },
+  {
+   "id": "PCT2286",
+   "name": "Alden Point, Patos Island, 2 miles S of",
+   "lat": 48.75783,
+   "lon": -122.98033,
+   "type": "S",
+   "bin": 1,
+   "flood": 25,
+   "ebb": 185
+  },
+  {
+   "id": "PCT2276",
+   "name": "Skipjack Island, 1.5 miles northwest of",
+   "lat": 48.7495,
+   "lon": -123.06083,
+   "type": "S",
+   "bin": 1,
+   "flood": 35,
+   "ebb": 290
+  },
+  {
+   "id": "PCT2281",
+   "name": "Point Hammond, 1.1 miles northwest of",
+   "lat": 48.732,
+   "lon": -123.02533,
+   "type": "S",
+   "bin": 1,
+   "flood": 55,
+   "ebb": 255
+  },
+  {
+   "id": "PUG1716",
+   "name": "Waldron Island, 1.7 nm west of",
+   "lat": 48.70422,
+   "lon": -123.10477,
+   "type": "S",
+   "bin": 3,
+   "flood": 325,
+   "ebb": 252
+  },
+  {
+   "id": "PUG1717",
+   "name": "Turn Point, Boundary Pass",
+   "lat": 48.69121,
+   "lon": -123.24501,
+   "type": "H",
+   "bin": 28,
+   "flood": 3,
+   "ebb": 236
+  },
+  {
+   "id": "PCT2266",
+   "name": "Johns Island, 0.8 mile north of",
+   "lat": 48.68333,
+   "lon": -123.15,
+   "type": "S",
+   "bin": 1,
+   "flood": 90,
+   "ebb": 350
+  },
+  {
+   "id": "PUG1715",
+   "name": "President Channel, East of Point Disney",
+   "lat": 48.67335,
+   "lon": -123.00599,
+   "type": "H",
+   "bin": 35,
+   "flood": 37,
+   "ebb": 218
+  },
+  {
+   "id": "PUG1719",
+   "name": "Spieden Channel, north of Limestone Point",
+   "lat": 48.62783,
+   "lon": -123.11165,
+   "type": "H",
+   "bin": 7,
+   "flood": 85,
+   "ebb": 281
+  },
+  {
+   "id": "PUG1720",
+   "name": "Spring Passage, south entrance",
+   "lat": 48.61154,
+   "lon": -123.0341,
+   "type": "H",
+   "bin": 11,
+   "flood": 5,
+   "ebb": 148
+  },
+  {
+   "id": "PUG1721",
+   "name": "Wasp Passage narrows",
+   "lat": 48.59247,
+   "lon": -122.98957,
+   "type": "H",
+   "bin": 2,
+   "flood": 256,
+   "ebb": 60
+  },
+  {
+   "id": "PUG1722",
+   "name": "Harney Channel, north of Point Hudson",
+   "lat": 48.58972,
+   "lon": -122.92173,
+   "type": "H",
+   "bin": 6,
+   "flood": 263,
+   "ebb": 78
+  },
+  {
+   "id": "PUG1718",
+   "name": "Haro Strait, 1.2 nm west of Kellett Bluff",
+   "lat": 48.58872,
+   "lon": -123.22583,
+   "type": "H",
+   "bin": 29,
+   "flood": 346,
+   "ebb": 179
+  },
+  {
+   "id": "PUG1745",
+   "name": "Point George, west of",
+   "lat": 48.55671,
+   "lon": -122.99848,
+   "type": "H",
+   "bin": 10,
+   "flood": 321,
+   "ebb": 152
+  },
+  {
+   "id": "PUG1723",
+   "name": "Upright Channel narrows",
+   "lat": 48.55384,
+   "lon": -122.92262,
+   "type": "H",
+   "bin": 7,
+   "flood": 40,
+   "ebb": 230
+  },
+  {
+   "id": "PUG1746",
+   "name": "Pear Point, east of",
+   "lat": 48.5114,
+   "lon": -122.9529,
+   "type": "H",
+   "bin": 4,
+   "flood": 22,
+   "ebb": 192
+  },
+  {
+   "id": "PUG1724",
+   "name": "South Haro Strait, south of Lime Kiln Light",
+   "lat": 48.49797,
+   "lon": -123.1599,
+   "type": "H",
+   "bin": 27,
+   "flood": 310,
+   "ebb": 147
+  },
+  {
+   "id": "PCT2191",
+   "name": "Kings Point, Lopez Island, 1 mile NNW of",
+   "lat": 48.48333,
+   "lon": -122.95583,
+   "type": "S",
+   "bin": 1,
+   "flood": 20,
+   "ebb": 185
+  },
+  {
+   "id": "PUG1703",
+   "name": "San Juan Channel, south entrance",
+   "lat": 48.46101,
+   "lon": -122.95203,
+   "type": "H",
+   "bin": 13,
+   "flood": 347,
+   "ebb": 168
+  },
+  {
+   "id": "PUG1744",
+   "name": "Discovery Island, 3.0 nm NE of",
+   "lat": 48.45207,
+   "lon": -123.15544,
+   "type": "H",
+   "bin": 13,
+   "flood": 17,
+   "ebb": 160
+  },
+  {
+   "id": "PUG1642",
+   "name": "Strait of Juan de Fuca Entrance",
+   "lat": 48.44998,
+   "lon": -124.5838,
+   "type": "H",
+   "bin": 49,
+   "flood": 113,
+   "ebb": 306
+  },
+  {
+   "id": "PUG1742",
+   "name": "Cattle Point, 1.2 nm SE of",
+   "lat": 48.43437,
+   "lon": -122.94661,
+   "type": "H",
+   "bin": 15,
+   "flood": 2,
+   "ebb": 183
+  },
+  {
+   "id": "PCT1416",
+   "name": "Cattle Point, 2.8 miles SSW of",
+   "lat": 48.4,
+   "lon": -123,
+   "type": "S",
+   "bin": 1,
+   "flood": 46,
+   "ebb": 187
+  },
+  {
+   "id": "PUG1743",
+   "name": "Cattle Point, 4.6 nm SW of",
+   "lat": 48.38401,
+   "lon": -123.01567,
+   "type": "H",
+   "bin": 14,
+   "flood": 54,
+   "ebb": 228
+  },
+  {
+   "id": "PCT1411",
+   "name": "Discovery Island, 3 miles SSE of",
+   "lat": 48.38333,
+   "lon": -123.2,
+   "type": "S",
+   "bin": 1,
+   "flood": 25,
+   "ebb": 250
+  },
+  {
+   "id": "PCT1966",
+   "name": "Iceberg Point, 2.1 miles SSW of",
+   "lat": 48.38333,
+   "lon": -122.91667,
+   "type": "S",
+   "bin": 1,
+   "flood": 10,
+   "ebb": 260
+  },
+  {
+   "id": "PUG1632",
+   "name": "Smith Island, 5.5 mi. WNW of",
+   "lat": 48.32455,
+   "lon": -122.96475,
+   "type": "H",
+   "bin": 14,
+   "flood": 58,
+   "ebb": 255
+  },
+  {
+   "id": "PCT1391",
+   "name": "Trial Island, 5.2 miles SSW of",
+   "lat": 48.31667,
+   "lon": -123.36667,
+   "type": "S",
+   "bin": 1,
+   "flood": 45,
+   "ebb": 235
+  },
+  {
+   "id": "PUG1636",
+   "name": "Discovery Island, 7.6 mi. SSE of",
+   "lat": 48.30015,
+   "lon": -123.16716,
+   "type": "H",
+   "bin": 1,
+   "flood": 69,
+   "ebb": 240
+  },
+  {
+   "id": "PUG1641",
+   "name": "Pillar Point, 6 mi. NNE of",
+   "lat": 48.3,
+   "lon": -124.0374,
+   "type": "H",
+   "bin": 36,
+   "flood": 115,
+   "ebb": 290
+  },
+  {
+   "id": "PCT1401",
+   "name": "New Dungeness Light, 6 miles NNE of",
+   "lat": 48.26667,
+   "lon": -123.05,
+   "type": "S",
+   "bin": 1,
+   "flood": 50,
+   "ebb": 255
+  },
+  {
+   "id": "PUG1635",
+   "name": "New Dungeness Light, 2.8 mi. NNW of",
+   "lat": 48.23348,
+   "lon": -123.13343,
+   "type": "H",
+   "bin": 11,
+   "flood": 66,
+   "ebb": 273
+  },
+  {
+   "id": "PUG1640",
+   "name": "Race Rocks, 4.5 mi. S of",
+   "lat": 48.2232,
+   "lon": -123.5323,
+   "type": "H",
+   "bin": 9,
+   "flood": 91,
+   "ebb": 268
+  },
+  {
+   "id": "PUG1637",
+   "name": "Ediz Hook Light, 5.3 mi. ENE of",
+   "lat": 48.18227,
+   "lon": -123.2815,
+   "type": "H",
+   "bin": 5,
+   "flood": 88,
+   "ebb": 257
+  },
+  {
+   "id": "PUG1639",
+   "name": "Angeles Pt., 2 mi. NNE of",
+   "lat": 48.177,
+   "lon": -123.52695,
+   "type": "H",
+   "bin": 1,
+   "flood": 75,
+   "ebb": 300
+  },
+  {
+   "id": "PUG1638",
+   "name": "Ediz Hook Light, 1.2 miles N of",
+   "lat": 48.16669,
+   "lon": -123.41582,
+   "type": "H",
+   "bin": 7,
+   "flood": 89,
+   "ebb": 283
+  },
+  {
+   "id": "PUG1631",
+   "name": "Violet Point, 3.7 mi. NW of Protection Island",
+   "lat": 48.1614,
+   "lon": -122.9681,
+   "type": "H",
+   "bin": 4,
+   "flood": 102,
+   "ebb": 290
+  },
+  {
+   "id": "PUG1630",
+   "name": "Kanem Point, 1.5 mi. SW of Protection Island",
+   "lat": 48.10765,
+   "lon": -122.97365,
+   "type": "H",
+   "bin": 30,
+   "flood": 117,
+   "ebb": 279
+  }
+ ],
+ "chs": [
+  {
+   "id": "63aeee1d84e5432cd3b6c500",
+   "name": "Juan de Fuca Strait East",
+   "lat": 48.2317,
+   "lon": -123.53,
+   "km": 5
+  },
+  {
+   "id": "63aeee896a2b9417c034d337",
+   "name": "Race Passage",
+   "lat": 48.3067,
+   "lon": -123.5367,
+   "km": 3
+  },
+  {
+   "id": "63aef09f84e5432cd3b6c509",
+   "name": "Active Pass",
+   "lat": 48.8604,
+   "lon": -123.3128,
+   "km": 2
+  },
+  {
+   "id": "63aef0ed84e5432cd3b6c50b",
+   "name": "Porlier Pass",
+   "lat": 49.015,
+   "lon": -123.585,
+   "km": 1.6
+  },
+  {
+   "id": "63aef12e84e5432cd3b6db8d",
+   "name": "Gabriola Passage",
+   "lat": 49.1291,
+   "lon": -123.7043,
+   "km": 1.4
+  },
+  {
+   "id": "63aef1866a2b9417c035030f",
+   "name": "Dodd Narrows",
+   "lat": 49.1344,
+   "lon": -123.8171,
+   "km": 1.2
+  },
+  {
+   "id": "5dd30650e0fdc4b9b4be6d24",
+   "name": "First Narrows",
+   "lat": 49.316,
+   "lon": -123.1401,
+   "km": 1.6
+  },
+  {
+   "id": "5dd30650e0fdc4b9b4be6c2d",
+   "name": "Second Narrows",
+   "lat": 49.2947,
+   "lon": -123.0245,
+   "km": 1.4
+  },
+  {
+   "id": "63aef40a6a2b9417c0350313",
+   "name": "Sechelt Rapids",
+   "lat": 49.7383,
+   "lon": -123.8983,
+   "km": 1.4
+  },
+  {
+   "id": "63aefc7784e5432cd3b6eb1e",
+   "name": "Seymour Narrows",
+   "lat": 50.1333,
+   "lon": -125.35,
+   "km": 2.5
+  },
+  {
+   "id": "63aefcb26a2b9417c035071e",
+   "name": "Hole in the Wall",
+   "lat": 50.3001,
+   "lon": -125.2083,
+   "km": 1.2
+  },
+  {
+   "id": "63aefe506a2b9417c0350720",
+   "name": "Beazley Passage",
+   "lat": 50.2263,
+   "lon": -125.142,
+   "km": 1.2
+  },
+  {
+   "id": "63aeff5884e5432cd3b71283",
+   "name": "Arran Rapids",
+   "lat": 50.42,
+   "lon": -125.14,
+   "km": 1.2
+  },
+  {
+   "id": "5dd3064fe0fdc4b9b4be6978",
+   "name": "Gillard Passage",
+   "lat": 50.3933,
+   "lon": -125.1567,
+   "km": 1.4
+  },
+  {
+   "id": "63af06d56a2b9417c0353451",
+   "name": "Dent Rapids",
+   "lat": 50.41,
+   "lon": -125.2117,
+   "km": 1.4
+  },
+  {
+   "id": "63aeffc384e5432cd3b71285",
+   "name": "Johnstone Strait Central",
+   "lat": 50.4717,
+   "lon": -126.1367,
+   "km": 5
+  },
+  {
+   "id": "63af00086a2b9417c0353154",
+   "name": "Blackney Passage",
+   "lat": 50.555,
+   "lon": -126.6842,
+   "km": 2
+  },
+  {
+   "id": "63af005f6a2b9417c0353158",
+   "name": "Weynton Passage",
+   "lat": 50.6033,
+   "lon": -126.8117,
+   "km": 2.5
+  },
+  {
+   "id": "63af009f84e5432cd3b71287",
+   "name": "Nakwakto Rapids",
+   "lat": 51.0967,
+   "lon": -127.5033,
+   "km": 1.2
+  },
+  {
+   "id": "63af00d66a2b9417c035315b",
+   "name": "Scott Channel",
+   "lat": 50.7955,
+   "lon": -128.5203,
+   "km": 5
+  },
+  {
+   "id": "63af011e84e5432cd3b71289",
+   "name": "Quatsino Narrows",
+   "lat": 50.555,
+   "lon": -127.555,
+   "km": 1.6
+  }
+ ],
+ "bare": [
+  {
+   "name": "Greene Point Rapids",
+   "lat": 50.4437,
+   "lon": -125.505
+  },
+  {
+   "name": "Whirlpool Rapids",
+   "lat": 50.459,
+   "lon": -125.763
+  },
+  {
+   "name": "Upper Rapids, Okisollo Channel",
+   "lat": 50.292,
+   "lon": -125.236
+  },
+  {
+   "name": "Surge Narrows",
+   "lat": 50.226,
+   "lon": -125.16
+  },
+  {
+   "name": "Chatham Channel",
+   "lat": 50.578,
+   "lon": -126.218
+  },
+  {
+   "name": "Nahwitti Bar",
+   "lat": 50.9,
+   "lon": -128.05
+  }
+ ],
+ "chsNote": "Canadian Hydrographic Service: the page asks its service for the predictions, for you alone, and keeps them on your device. They are not stored here."
+}

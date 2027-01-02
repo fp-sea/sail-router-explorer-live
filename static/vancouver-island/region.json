@@ -1,0 +1,74 @@
+{
+ "region": "vancouver-island",
+ "label": "Vancouver Island",
+ "tz": "Etc/GMT+7",
+ "tzLabel": "BC time (UTC−7; in winter an hour ahead of Washington)",
+ "bbox": {
+  "latMin": 48.05,
+  "latMax": 51.25,
+  "lonMin": -129.2,
+  "lonMax": -122.9
+ },
+ "projectionRefLat": 49.65,
+ "fetch": {
+  "file": "fetch.u16.gz",
+  "units": "0.1 km",
+  "ndir": 16,
+  "dirs": "from-direction, 0 = north, clockwise",
+  "x0": -226.6353,
+  "y0": -176.5184,
+  "dxy": 1.0,
+  "nx": 454,
+  "ny": 354,
+  "openExtraKm": 300.0,
+  "capKm": 600.0,
+  "note": "open water beyond the grid: distance to the edge + openExtraKm, capped"
+ },
+ "domain": "bc",
+ "hiresGrid": {
+  "lat0": 48.05,
+  "dlat": 0.025,
+  "ny": 129,
+  "lon0": -129.2,
+  "dlon": 0.035,
+  "nx": 181
+ },
+ "magvar": 15.7,
+ "magvarNote": "degrees east at the start of 2027: 15.2 at Victoria, 15.7 at Tofino, 16.2 at Cape Scott (World Magnetic Model 2025)",
+ "home": {
+  "lat": 49.6,
+  "lon": -126.0,
+  "zoom": 7
+ },
+ "defaults": {
+  "from": "Nanaimo",
+  "to": "Pender Harbour",
+  "wind": "hrdps",
+  "refs": false
+ },
+ "models": [
+  "hrdps",
+  "ecmwf",
+  "gfs",
+  "refs",
+  "roms",
+  "ww3"
+ ],
+ "names": {
+  "refs": "REPS",
+  "roms": "CIOPS",
+  "ww3": "GDWPS"
+ },
+ "windStations": [],
+ "currentModel": "roms",
+ "swellModel": "ww3",
+ "swellShelter": true,
+ "credit": "Coastline and rocks © OpenStreetMap contributors (ODbL). Depths from NOAA NCEI's British Columbia elevation model. Forecasts: Environment and Climate Change Canada. Current predictions: NOAA, and the Canadian Hydrographic Service asked directly.",
+ "eddies": {
+  "km": 1.5,
+  "corrKm": 12,
+  "near": 0.5,
+  "strength": 0.2,
+  "note": "a guess, wider than the Salish Sea's: CIOPS has not been measured against stations here"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "nx": 1623,
+ "ny": 1494,
+ "depthFile": "hazard-depth.u8.gz",
+ "dangerFile": "hazard-danger.u8.gz",
+ "listFile": "dangers.json.gz",
+ "units": "tenths of a metre below MLLW; 255 = not charted here (depth) or none (danger)",
+ "charted": "13 Oct 2026",
+ "keepKm": 0.09,
+ "dangers": 3453,
+ "source": "NOAA ENC (S-57 cells), depth areas, rocks, wrecks and obstructions; not for navigation"
+}

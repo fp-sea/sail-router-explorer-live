@@ -1,0 +1,438 @@
+{
+ "note": "Harbours and passes round Vancouver Island, set by hand and compared with OpenStreetMap's names (© OpenStreetMap contributors); tools/build_vi_places.py. Not for navigation.",
+ "places": [
+  {
+   "name": "Ahousat",
+   "lat": 49.277,
+   "lon": -126.068
+  },
+  {
+   "name": "Alert Bay",
+   "lat": 50.587,
+   "lon": -126.936
+  },
+  {
+   "name": "Bamfield",
+   "lat": 48.833,
+   "lon": -125.138
+  },
+  {
+   "name": "Big Bay (Stuart Island)",
+   "lat": 50.392,
+   "lon": -125.138
+  },
+  {
+   "name": "Blind Channel",
+   "lat": 50.414,
+   "lon": -125.501
+  },
+  {
+   "name": "Bull Harbour",
+   "lat": 50.911,
+   "lon": -127.937
+  },
+  {
+   "name": "Campbell River",
+   "lat": 50.03,
+   "lon": -125.243
+  },
+  {
+   "name": "Coal Harbour (Quatsino Sound)",
+   "lat": 50.597,
+   "lon": -127.58
+  },
+  {
+   "name": "Columbia Cove",
+   "lat": 50.1373,
+   "lon": -127.6915
+  },
+  {
+   "name": "Comox",
+   "lat": 49.668,
+   "lon": -124.928
+  },
+  {
+   "name": "Cowichan Bay",
+   "lat": 48.7425,
+   "lon": -123.617
+  },
+  {
+   "name": "Echo Bay",
+   "lat": 50.753,
+   "lon": -126.4975
+  },
+  {
+   "name": "False Bay (Lasqueti)",
+   "lat": 49.492,
+   "lon": -124.358
+  },
+  {
+   "name": "Ford Cove (Hornby)",
+   "lat": 49.497,
+   "lon": -124.68
+  },
+  {
+   "name": "French Creek",
+   "lat": 49.35,
+   "lon": -124.356
+  },
+  {
+   "name": "Friday Harbor",
+   "lat": 48.54,
+   "lon": -123.013
+  },
+  {
+   "name": "Friendly Cove (Nootka)",
+   "lat": 49.5945,
+   "lon": -126.6168
+  },
+  {
+   "name": "Ganges",
+   "lat": 48.853,
+   "lon": -123.498
+  },
+  {
+   "name": "Gibsons",
+   "lat": 49.4,
+   "lon": -123.505
+  },
+  {
+   "name": "Gorge Harbour",
+   "lat": 50.095,
+   "lon": -125.018
+  },
+  {
+   "name": "Heriot Bay",
+   "lat": 50.105,
+   "lon": -125.212
+  },
+  {
+   "name": "Hot Springs Cove",
+   "lat": 49.3632,
+   "lon": -126.265
+  },
+  {
+   "name": "Ladysmith",
+   "lat": 48.997,
+   "lon": -123.812
+  },
+  {
+   "name": "Lagoon Cove",
+   "lat": 50.5985,
+   "lon": -126.3155
+  },
+  {
+   "name": "Lund",
+   "lat": 49.98,
+   "lon": -124.764
+  },
+  {
+   "name": "Maple Bay",
+   "lat": 48.8147,
+   "lon": -123.608
+  },
+  {
+   "name": "Montague Harbour",
+   "lat": 48.8915,
+   "lon": -123.396
+  },
+  {
+   "name": "Nanaimo",
+   "lat": 49.168,
+   "lon": -123.932
+  },
+  {
+   "name": "Neah Bay",
+   "lat": 48.371,
+   "lon": -124.614
+  },
+  {
+   "name": "Oak Bay",
+   "lat": 48.426,
+   "lon": -123.302
+  },
+  {
+   "name": "Octopus Islands",
+   "lat": 50.278,
+   "lon": -125.226
+  },
+  {
+   "name": "Pender Harbour",
+   "lat": 49.632,
+   "lon": -124.032
+  },
+  {
+   "name": "Point Roberts",
+   "lat": 48.975,
+   "lon": -123.065
+  },
+  {
+   "name": "Port Alberni",
+   "lat": 49.234,
+   "lon": -124.815
+  },
+  {
+   "name": "Port Angeles",
+   "lat": 48.127,
+   "lon": -123.44
+  },
+  {
+   "name": "Port Hardy",
+   "lat": 50.723,
+   "lon": -127.486
+  },
+  {
+   "name": "Port McNeill",
+   "lat": 50.592,
+   "lon": -127.088
+  },
+  {
+   "name": "Port Neville",
+   "lat": 50.493,
+   "lon": -126.087
+  },
+  {
+   "name": "Port Renfrew",
+   "lat": 48.5545,
+   "lon": -124.421
+  },
+  {
+   "name": "Powell River (Westview)",
+   "lat": 49.835,
+   "lon": -124.53
+  },
+  {
+   "name": "Prideaux Haven",
+   "lat": 50.143,
+   "lon": -124.68
+  },
+  {
+   "name": "Refuge Cove",
+   "lat": 50.124,
+   "lon": -124.843
+  },
+  {
+   "name": "Roche Harbor",
+   "lat": 48.61,
+   "lon": -123.159
+  },
+  {
+   "name": "Sea Otter Cove",
+   "lat": 50.6765,
+   "lon": -128.351
+  },
+  {
+   "name": "Secret Cove",
+   "lat": 49.533,
+   "lon": -123.965
+  },
+  {
+   "name": "Shoal Bay",
+   "lat": 50.459,
+   "lon": -125.365
+  },
+  {
+   "name": "Sidney",
+   "lat": 48.653,
+   "lon": -123.392
+  },
+  {
+   "name": "Silva Bay",
+   "lat": 49.15,
+   "lon": -123.697
+  },
+  {
+   "name": "Sooke",
+   "lat": 48.36834,
+   "lon": -123.7279
+  },
+  {
+   "name": "Squirrel Cove",
+   "lat": 50.129,
+   "lon": -124.92
+  },
+  {
+   "name": "Sullivan Bay",
+   "lat": 50.886,
+   "lon": -126.827
+  },
+  {
+   "name": "Tahsis",
+   "lat": 49.911,
+   "lon": -126.66
+  },
+  {
+   "name": "Telegraph Cove",
+   "lat": 50.54787,
+   "lon": -126.83301
+  },
+  {
+   "name": "Tofino",
+   "lat": 49.1545,
+   "lon": -125.905
+  },
+  {
+   "name": "Tribune Bay (Hornby)",
+   "lat": 49.522,
+   "lon": -124.628
+  },
+  {
+   "name": "Ucluelet",
+   "lat": 48.94352,
+   "lon": -125.54546
+  },
+  {
+   "name": "Vancouver (Coal Harbour)",
+   "lat": 49.294,
+   "lon": -123.12
+  },
+  {
+   "name": "Victoria (Inner Harbour)",
+   "lat": 48.4235,
+   "lon": -123.38
+  },
+  {
+   "name": "Walters Cove (Kyuquot)",
+   "lat": 50.029,
+   "lon": -127.375
+  },
+  {
+   "name": "Winter Harbour",
+   "lat": 50.513,
+   "lon": -128.03
+  }
+ ],
+ "vias": [
+  {
+   "name": "Race Passage",
+   "lat": 48.3067,
+   "lon": -123.5367
+  },
+  {
+   "name": "Off Race Rocks",
+   "lat": 48.28,
+   "lon": -123.53
+  },
+  {
+   "name": "Haro Strait",
+   "lat": 48.55,
+   "lon": -123.22
+  },
+  {
+   "name": "Boundary Pass",
+   "lat": 48.745,
+   "lon": -123.1
+  },
+  {
+   "name": "Active Pass",
+   "lat": 48.8604,
+   "lon": -123.3128
+  },
+  {
+   "name": "Porlier Pass",
+   "lat": 49.015,
+   "lon": -123.585
+  },
+  {
+   "name": "Gabriola Passage",
+   "lat": 49.1291,
+   "lon": -123.7043
+  },
+  {
+   "name": "Dodd Narrows",
+   "lat": 49.1344,
+   "lon": -123.8171
+  },
+  {
+   "name": "Malaspina Strait",
+   "lat": 49.69,
+   "lon": -124.32
+  },
+  {
+   "name": "Seymour Narrows",
+   "lat": 50.1333,
+   "lon": -125.35
+  },
+  {
+   "name": "Beazley Passage",
+   "lat": 50.2263,
+   "lon": -125.142
+  },
+  {
+   "name": "Hole in the Wall",
+   "lat": 50.3001,
+   "lon": -125.2083
+  },
+  {
+   "name": "Yuculta and Dent Rapids",
+   "lat": 50.405,
+   "lon": -125.195
+  },
+  {
+   "name": "Discovery Passage (Chatham Point)",
+   "lat": 50.34,
+   "lon": -125.435
+  },
+  {
+   "name": "Johnstone Strait",
+   "lat": 50.472,
+   "lon": -126.1
+  },
+  {
+   "name": "Blackney Passage",
+   "lat": 50.555,
+   "lon": -126.6842
+  },
+  {
+   "name": "Weynton Passage",
+   "lat": 50.605,
+   "lon": -126.808
+  },
+  {
+   "name": "Goletas Channel",
+   "lat": 50.835,
+   "lon": -127.65
+  },
+  {
+   "name": "Nahwitti Bar",
+   "lat": 50.9,
+   "lon": -128.05
+  },
+  {
+   "name": "Off Cape Scott",
+   "lat": 50.8,
+   "lon": -128.5
+  },
+  {
+   "name": "Scott Channel",
+   "lat": 50.8,
+   "lon": -128.65
+  },
+  {
+   "name": "Off Brooks Peninsula",
+   "lat": 50.05,
+   "lon": -127.95
+  },
+  {
+   "name": "Off Estevan Point",
+   "lat": 49.32,
+   "lon": -126.65
+  },
+  {
+   "name": "Off Tofino (Lennard Island)",
+   "lat": 49.09,
+   "lon": -125.98
+  },
+  {
+   "name": "Barkley Sound entrance",
+   "lat": 48.8,
+   "lon": -125.28
+  },
+  {
+   "name": "Juan de Fuca entrance",
+   "lat": 48.45,
+   "lon": -124.73
+  }
+ ],
+ "cuts": []
+}

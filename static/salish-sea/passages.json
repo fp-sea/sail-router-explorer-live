@@ -1,0 +1,698 @@
+{
+ "note": "Harbours: `berth` is the mapped marina or anchorage (OpenStreetMap, 5 Oct 2026); `lat`, `lon` the route's end point, the nearest open water of the 200 m routing grid at least 60 m from shore (tools/fix_places.py). Vias and cuts as before.",
+ "places": [
+  {
+   "name": "Anacortes (Cap Sante Marina)",
+   "lat": 48.51288,
+   "lon": -122.60488,
+   "prev": {
+    "lat": 48.512,
+    "lon": -122.604
+   },
+   "berth": {
+    "lat": 48.51327,
+    "lon": -122.60615,
+    "source": "OpenStreetMap: Cap Sante Boat Haven"
+   }
+  },
+  {
+   "name": "Bellingham (Squalicum Harbor)",
+   "lat": 48.75525,
+   "lon": -122.50544,
+   "prev": {
+    "lat": 48.755,
+    "lon": -122.502
+   },
+   "berth": {
+    "lat": 48.755,
+    "lon": -122.502,
+    "source": "OpenStreetMap: kept (no marina/anchorage mapped within 4 km)"
+   }
+  },
+  {
+   "name": "Blaine (Drayton Harbor)",
+   "lat": 48.9922,
+   "lon": -122.76076,
+   "prev": {
+    "lat": 48.993,
+    "lon": -122.76
+   },
+   "berth": {
+    "lat": 48.99174,
+    "lon": -122.76215,
+    "source": "OpenStreetMap: Walsh Marina"
+   }
+  },
+  {
+   "name": "Blake Island",
+   "lat": 47.5452,
+   "lon": -122.48662,
+   "prev": {
+    "lat": 47.5452,
+    "lon": -122.4866
+   },
+   "berth": {
+    "lat": 47.5452,
+    "lon": -122.4866,
+    "source": "original position (OpenStreetMap match rejected on review: a different harbour or anchorage)"
+   }
+  },
+  {
+   "name": "Bremerton",
+   "lat": 47.56329,
+   "lon": -122.62101,
+   "prev": {
+    "lat": 47.563,
+    "lon": -122.625
+   },
+   "berth": {
+    "lat": 47.56325,
+    "lon": -122.62218,
+    "source": "OpenStreetMap: Bremerton Marina"
+   }
+  },
+  {
+   "name": "Coupeville (Penn Cove)",
+   "lat": 48.22348,
+   "lon": -122.6882,
+   "prev": {
+    "lat": 48.222,
+    "lon": -122.689
+   },
+   "berth": {
+    "lat": 48.22215,
+    "lon": -122.6878,
+    "source": "OpenStreetMap: Coupeville Wharf"
+   }
+  },
+  {
+   "name": "Deer Harbor (Orcas)",
+   "lat": 48.6196,
+   "lon": -123.00265,
+   "prev": {
+    "lat": 48.617,
+    "lon": -123.002
+   },
+   "berth": {
+    "lat": 48.62002,
+    "lon": -123.00143,
+    "source": "OpenStreetMap: Deer Harbor Marina"
+   }
+  },
+  {
+   "name": "Des Moines",
+   "lat": 47.39869,
+   "lon": -122.33343,
+   "prev": {
+    "lat": 47.401,
+    "lon": -122.332
+   },
+   "berth": {
+    "lat": 47.39934,
+    "lon": -122.3303,
+    "source": "OpenStreetMap: Des Moines Marina"
+   }
+  },
+  {
+   "name": "Eagle Harbor (Winslow)",
+   "lat": 47.61755,
+   "lon": -122.5135,
+   "prev": {
+    "lat": 47.62,
+    "lon": -122.508
+   },
+   "berth": {
+    "lat": 47.61615,
+    "lon": -122.5132,
+    "source": "OpenStreetMap: Eagle Harbor Marina"
+   }
+  },
+  {
+   "name": "Edmonds",
+   "lat": 47.80928,
+   "lon": -122.39256,
+   "prev": {
+    "lat": 47.812,
+    "lon": -122.391
+   },
+   "berth": {
+    "lat": 47.80809,
+    "lon": -122.39103,
+    "source": "OpenStreetMap: Port of Edmonds Marina"
+   }
+  },
+  {
+   "name": "Everett",
+   "lat": 47.99739,
+   "lon": -122.22055,
+   "prev": {
+    "lat": 48.001,
+    "lon": -122.222
+   },
+   "berth": {
+    "lat": 47.9969,
+    "lon": -122.21899,
+    "source": "OpenStreetMap: Everett Marina"
+   }
+  },
+  {
+   "name": "Friday Harbor",
+   "lat": 48.5382,
+   "lon": -123.01608,
+   "prev": {
+    "lat": 48.537,
+    "lon": -123.011
+   },
+   "berth": {
+    "lat": 48.53827,
+    "lon": -123.01569,
+    "source": "OpenStreetMap: Port of Friday Harbor"
+   }
+  },
+  {
+   "name": "Gig Harbor",
+   "lat": 47.32996,
+   "lon": -122.578,
+   "prev": {
+    "lat": 47.33,
+    "lon": -122.578
+   },
+   "berth": {
+    "lat": 47.33,
+    "lon": -122.578,
+    "source": "OpenStreetMap: kept (no marina/anchorage mapped within 4 km)"
+   }
+  },
+  {
+   "name": "Kingston",
+   "lat": 47.79481,
+   "lon": -122.49738,
+   "prev": {
+    "lat": 47.796,
+    "lon": -122.496
+   },
+   "berth": {
+    "lat": 47.79495,
+    "lon": -122.49812,
+    "source": "OpenStreetMap: Port of Kingston"
+   }
+  },
+  {
+   "name": "Langley",
+   "lat": 48.03899,
+   "lon": -122.40331,
+   "prev": {
+    "lat": 48.041,
+    "lon": -122.404
+   },
+   "berth": {
+    "lat": 48.0387,
+    "lon": -122.40303,
+    "source": "OpenStreetMap: Langley Marina"
+   }
+  },
+  {
+   "name": "Neah Bay",
+   "lat": 48.36818,
+   "lon": -124.61253,
+   "prev": {
+    "lat": 48.372,
+    "lon": -124.611
+   },
+   "berth": {
+    "lat": 48.36745,
+    "lon": -124.61131,
+    "source": "OpenStreetMap: Makah Marina"
+   }
+  },
+  {
+   "name": "Oak Harbor",
+   "lat": 48.28498,
+   "lon": -122.63713,
+   "prev": {
+    "lat": 48.284,
+    "lon": -122.636
+   },
+   "berth": {
+    "lat": 48.28542,
+    "lon": -122.63381,
+    "source": "OpenStreetMap: Oak Harbor Marina"
+   }
+  },
+  {
+   "name": "Olympia",
+   "lat": 47.04599,
+   "lon": -122.90589,
+   "prev": {
+    "lat": 47.062,
+    "lon": -122.901
+   },
+   "berth": {
+    "lat": 47.0459,
+    "lon": -122.9067,
+    "source": "OpenStreetMap: Olympia Yacht Club"
+   }
+  },
+  {
+   "name": "Pleasant Harbor (Hood Canal)",
+   "lat": 47.66277,
+   "lon": -122.91396,
+   "prev": {
+    "lat": 47.664,
+    "lon": -122.914
+   },
+   "berth": {
+    "lat": 47.66418,
+    "lon": -122.91299,
+    "source": "OpenStreetMap: Home Port Marina at Pleasant Harbor"
+   }
+  },
+  {
+   "name": "Port Angeles",
+   "lat": 48.12581,
+   "lon": -123.45417,
+   "prev": {
+    "lat": 48.124,
+    "lon": -123.441
+   },
+   "berth": {
+    "lat": 48.1257,
+    "lon": -123.45342,
+    "source": "OpenStreetMap: Port Angeles Boat Haven"
+   }
+  },
+  {
+   "name": "Port Gamble",
+   "lat": 47.851,
+   "lon": -122.576,
+   "prev": {
+    "lat": 47.851,
+    "lon": -122.576
+   },
+   "berth": {
+    "lat": 47.851,
+    "lon": -122.576,
+    "source": "OpenStreetMap: no marina mapped; the anchorage in the bay, past the entrance lights"
+   }
+  },
+  {
+   "name": "Port Ludlow",
+   "lat": 47.92142,
+   "lon": -122.68551,
+   "prev": {
+    "lat": 47.9214,
+    "lon": -122.6855
+   },
+   "berth": {
+    "lat": 47.92256,
+    "lon": -122.68643,
+    "source": "OpenStreetMap: Port Ludlow Marina"
+   }
+  },
+  {
+   "name": "Port Madison",
+   "lat": 47.70618,
+   "lon": -122.52963,
+   "prev": {
+    "lat": 47.705,
+    "lon": -122.528
+   },
+   "berth": {
+    "lat": 47.705,
+    "lon": -122.528,
+    "source": "OpenStreetMap: kept (no marina/anchorage mapped within 4 km)"
+   }
+  },
+  {
+   "name": "Port Orchard",
+   "lat": 47.54339,
+   "lon": -122.63713,
+   "prev": {
+    "lat": 47.543,
+    "lon": -122.636
+   },
+   "berth": {
+    "lat": 47.54382,
+    "lon": -122.63756,
+    "source": "OpenStreetMap: Port Orchard Marina"
+   }
+  },
+  {
+   "name": "Port Townsend (Point Hudson)",
+   "lat": 48.11496,
+   "lon": -122.75001,
+   "prev": {
+    "lat": 48.117,
+    "lon": -122.751
+   },
+   "berth": {
+    "lat": 48.11701,
+    "lon": -122.75122,
+    "source": "OpenStreetMap: Point Hudson Marina"
+   }
+  },
+  {
+   "name": "Poulsbo",
+   "lat": 47.73331,
+   "lon": -122.65057,
+   "prev": {
+    "lat": 47.7315,
+    "lon": -122.6479
+   },
+   "berth": {
+    "lat": 47.73241,
+    "lon": -122.64797,
+    "source": "OpenStreetMap: Port of Poulsbo Marina"
+   }
+  },
+  {
+   "name": "Quartermaster Harbor (Vashon)",
+   "lat": 47.39327,
+   "lon": -122.46512,
+   "prev": {
+    "lat": 47.391,
+    "lon": -122.462
+   },
+   "berth": {
+    "lat": 47.39161,
+    "lon": -122.46438,
+    "source": "OpenStreetMap: Quartermaster Marina"
+   }
+  },
+  {
+   "name": "Roche Harbor",
+   "lat": 48.61055,
+   "lon": -123.15584,
+   "prev": {
+    "lat": 48.609,
+    "lon": -123.157
+   },
+   "berth": {
+    "lat": 48.60974,
+    "lon": -123.15468,
+    "source": "OpenStreetMap: Roche Harbor"
+   }
+  },
+  {
+   "name": "Rosario (Cascade Bay, Orcas)",
+   "lat": 48.64492,
+   "lon": -122.87095,
+   "prev": {
+    "lat": 48.645,
+    "lon": -122.872
+   },
+   "berth": {
+    "lat": 48.64664,
+    "lon": -122.87071,
+    "source": "OpenStreetMap: Rosario Resort Marina"
+   }
+  },
+  {
+   "name": "Seattle (Elliott Bay Marina)",
+   "lat": 47.6284,
+   "lon": -122.39256,
+   "prev": {
+    "lat": 47.629,
+    "lon": -122.394
+   },
+   "berth": {
+    "lat": 47.62889,
+    "lon": -122.39215,
+    "source": "OpenStreetMap: Elliott Bay Marina"
+   }
+  },
+  {
+   "name": "Sequim Bay State Park",
+   "lat": 48.04261,
+   "lon": -123.02684,
+   "prev": {
+    "lat": 48.041,
+    "lon": -123.026
+   },
+   "berth": {
+    "lat": 48.041,
+    "lon": -123.026,
+    "source": "original position (OpenStreetMap match rejected on review: a different harbour or anchorage)"
+   }
+  },
+  {
+   "name": "Shilshole Bay Marina",
+   "lat": 47.68267,
+   "lon": -122.40868,
+   "prev": {
+    "lat": 47.68,
+    "lon": -122.41
+   },
+   "berth": {
+    "lat": 47.68216,
+    "lon": -122.40783,
+    "source": "OpenStreetMap: Shilshole Bay Marina"
+   }
+  },
+  {
+   "name": "Sidney BC (Port Sidney)",
+   "lat": 48.65215,
+   "lon": -123.39504,
+   "prev": {
+    "lat": 48.652,
+    "lon": -123.393
+   },
+   "berth": {
+    "lat": 48.65269,
+    "lon": -123.39382,
+    "source": "OpenStreetMap: Port Sidney Marina"
+   }
+  },
+  {
+   "name": "Stuart Island (Prevost Harbor)",
+   "lat": 48.68471,
+   "lon": -123.19884,
+   "prev": {
+    "lat": 48.684,
+    "lon": -123.198
+   },
+   "berth": {
+    "lat": 48.684,
+    "lon": -123.198,
+    "source": "original position (OpenStreetMap match rejected on review: a different harbour or anchorage)"
+   }
+  },
+  {
+   "name": "Sucia Island (Echo Bay)",
+   "lat": 48.762,
+   "lon": -122.906,
+   "berth": {
+    "lat": 48.762,
+    "lon": -122.906,
+    "source": "anchorage near the head of the bay, 5.4-9.1 m: NOAA ENC depth areas and Coast Pilot 10, ch. 7"
+   }
+  },
+  {
+   "name": "Tacoma (Commencement Bay)",
+   "lat": 47.28293,
+   "lon": -122.44094,
+   "prev": {
+    "lat": 47.283,
+    "lon": -122.442
+   },
+   "berth": {
+    "lat": 47.283,
+    "lon": -122.442,
+    "source": "original position (OpenStreetMap match rejected on review: a different harbour or anchorage)"
+   }
+  },
+  {
+   "name": "Victoria BC (Inner Harbour)",
+   "lat": 48.42425,
+   "lon": -123.37891,
+   "prev": {
+    "lat": 48.422,
+    "lon": -123.372
+   },
+   "berth": {
+    "lat": 48.42297,
+    "lon": -123.37925,
+    "source": "OpenStreetMap: Coast Victoria Harbourside Marina"
+   }
+  },
+  {
+   "name": "Watmough Bay (Lopez)",
+   "lat": 48.43149,
+   "lon": -122.80376,
+   "prev": {
+    "lat": 48.431,
+    "lon": -122.805
+   },
+   "berth": {
+    "lat": 48.431,
+    "lon": -122.805,
+    "source": "OpenStreetMap: kept (no marina/anchorage mapped within 4 km)"
+   }
+  },
+  {
+   "name": "La Conner (Swinomish Channel)",
+   "lat": 48.3935,
+   "lon": -122.49738,
+   "prev": {
+    "lat": 48.392,
+    "lon": -122.497
+   },
+   "berth": {
+    "lat": 48.392,
+    "lon": -122.497,
+    "source": "OpenStreetMap: kept (no marina/anchorage mapped within 4 km)"
+   }
+  }
+ ],
+ "vias": [
+  {
+   "name": "Admiralty Inlet (off Bush Point)",
+   "lat": 48.03,
+   "lon": -122.63
+  },
+  {
+   "name": "Admiralty Inlet (off Marrowstone Point)",
+   "lat": 48.1,
+   "lon": -122.67
+  },
+  {
+   "name": "Agate Passage",
+   "lat": 47.7134,
+   "lon": -122.5646,
+   "other": ""
+  },
+  {
+   "name": "Cattle Pass",
+   "lat": 48.455,
+   "lon": -122.96,
+   "other": ""
+  },
+  {
+   "name": "Colvos Passage (west of Vashon)",
+   "lat": 47.43,
+   "lon": -122.53,
+   "other": "East Passage",
+   "km": 1.5
+  },
+  {
+   "name": "Deception Pass",
+   "lat": 48.406,
+   "lon": -122.646,
+   "other": ""
+  },
+  {
+   "name": "East Passage (east of Vashon)",
+   "lat": 47.4,
+   "lon": -122.38,
+   "other": "Colvos Passage",
+   "km": 3
+  },
+  {
+   "name": "Harney Channel",
+   "lat": 48.585,
+   "lon": -122.9
+  },
+  {
+   "name": "Haro Strait",
+   "lat": 48.55,
+   "lon": -123.22
+  },
+  {
+   "name": "Mosquito Pass (Roche Harbor)",
+   "lat": 48.588,
+   "lon": -123.172,
+   "other": ""
+  },
+  {
+   "name": "Point No Point",
+   "lat": 47.915,
+   "lon": -122.52
+  },
+  {
+   "name": "Port Townsend Canal",
+   "lat": 48.03,
+   "lon": -122.7326,
+   "other": "Admiralty Inlet",
+   "note": "Dredged to 12 ft, under a fixed bridge"
+  },
+  {
+   "name": "Rich Passage",
+   "lat": 47.59,
+   "lon": -122.54,
+   "other": ""
+  },
+  {
+   "name": "Rosario Strait",
+   "lat": 48.55,
+   "lon": -122.75
+  },
+  {
+   "name": "San Juan Channel",
+   "lat": 48.5,
+   "lon": -122.97
+  },
+  {
+   "name": "Strait of Juan de Fuca (mid)",
+   "lat": 48.25,
+   "lon": -123.2
+  },
+  {
+   "name": "Tacoma Narrows",
+   "lat": 47.27,
+   "lon": -122.55
+  },
+  {
+   "name": "Thatcher Pass",
+   "lat": 48.526,
+   "lon": -122.8,
+   "other": ""
+  },
+  {
+   "name": "Swinomish Channel (La Conner)",
+   "lat": 48.392,
+   "lon": -122.497,
+   "other": "",
+   "half": 15
+  }
+ ],
+ "cuts": [
+  {
+   "name": "Port Townsend Canal",
+   "pts": [
+    [
+     48.0205,
+     -122.727
+    ],
+    [
+     48.0265,
+     -122.7305
+    ],
+    [
+     48.0315,
+     -122.7335
+    ],
+    [
+     48.0375,
+     -122.737
+    ]
+   ]
+  },
+  {
+   "name": "Deception Pass",
+   "pts": [
+    [
+     48.403,
+     -122.637
+    ],
+    [
+     48.4062,
+     -122.646
+    ],
+    [
+     48.4085,
+     -122.6555
+    ]
+   ]
+  }
+ ]
+}

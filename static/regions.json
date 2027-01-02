@@ -1,0 +1,9 @@
+{
+ "note": "The regions the planner knows, in the order offered. Each has a folder here with region.json (area, time zone, models, currents, defaults), its land/water grid, fetch grid, places and NOAA current predictions.",
+ "default": "salish-sea",
+ "regions": [
+  "salish-sea",
+  "hawaii",
+  "vancouver-island"
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "region": "hawaii",
+ "label": "Hawaiʻi (Kona to Molokaʻi)",
+ "tz": "Pacific/Honolulu",
+ "tzLabel": "Hawaiʻi time",
+ "bbox": {
+  "latMin": 18.6,
+  "latMax": 21.3,
+  "lonMin": -157.6,
+  "lonMax": -154.5
+ },
+ "projectionRefLat": 19.95,
+ "hiresGrid": {
+  "lat0": 18.6,
+  "dlat": 0.025,
+  "ny": 109,
+  "lon0": -157.6,
+  "dlon": 0.025,
+  "nx": 125
+ },
+ "magvar": 9.3,
+ "magvarNote": "degrees east, 9.2 to 9.3 across the islands at the start of 2027 (World Magnetic Model 2025)",
+ "home": {
+  "lat": 20.25,
+  "lon": -156.05,
+  "zoom": 9
+ },
+ "defaults": {
+  "from": "Honokōhau Small Boat Harbor",
+  "to": "Hāna Bay"
+ },
+ "models": [
+  "rrfs",
+  "ecmwf",
+  "gfs",
+  "refs",
+  "chances",
+  "refsm1",
+  "refsm2",
+  "refsm3",
+  "refsm4",
+  "refsm5",
+  "roms",
+  "ww3"
+ ],
+ "domain": "hi",
+ "windStations": [
+  ["KWHH1", "Kawaihae", 20.037, -155.83],
+  ["KLIH1", "Kahului harbor", 20.895, -156.477],
+  ["PHKO", "Kona airport", 19.73, -156.05],
+  ["PHOG", "Kahului airport", 20.9, -156.43],
+  ["PHNY", "Lānaʻi airport", 20.79, -156.94],
+  ["PHMK", "Molokaʻi airport", 21.15, -157.1],
+  ["PHTO", "Hilo airport", 19.72, -155.07],
+  ["PHMU", "Waimea airport", 20.0, -155.67]
+ ],
+ "currentModel": "roms",
+ "swellModel": "ww3",
+ "fetch": {
+  "file": "fetch.u16.gz",
+  "units": "0.1 km",
+  "ndir": 16,
+  "dirs": "from-direction, 0 = north, clockwise",
+  "x0": -162.1916,
+  "y0": -149.2749,
+  "dxy": 1.0,
+  "nx": 325,
+  "ny": 299,
+  "openExtraKm": 300.0,
+  "capKm": 600.0,
+  "note": "open water beyond the grid: distance to the edge + openExtraKm, capped"
+ },
+ "credit": "Land/water grid, fetch, places and current predictions from Wind Volume Explorer (NOAA ENC, GSHHG, NOAA CO-OPS). Current and swell forecasts: PacIOOS (University of Hawaiʻi).",
+ "eddies": {
+  "km": 15,
+  "corrKm": 50,
+  "note": "assumption: how far the current model's eddies may be off (sd each way), and over what distance they move alike"
+ }
+}

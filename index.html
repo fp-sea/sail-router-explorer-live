@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sail Router Explorer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 3 L16 25 L6 25 Z' fill='%231d4e89'/><path d='M18 7 L18 25 L27 25 Z' fill='%23c8553d'/><path d='M4 27 Q16 31 28 27' stroke='%231d4e89' stroke-width='2' fill='none'/></svg>">
+<link rel="stylesheet" href="vendor/leaflet.min.css?v=20270102055014">
+<link rel="stylesheet" href="app.css?v=20270102055014">
+<script src="js/theme.js?v=20270102055014"></script>
+</head>
+<body data-tab="summary">
+<header class="bar">
+  <div class="brand"><span class="logo">⛵</span> Sail Router Explorer <span class="ver" id="ver"></span></div>
+  <div class="status" id="status" role="status" aria-live="polite">Starting…</div>
+  <button class="stop" id="stop" hidden>Stop</button>
+  <nav class="links">
+    <button class="ghost" id="libBtn" title="Every plan you've made, your routes, waypoints and tracks">Library</button>
+    <button class="ghost" id="sideBtn" aria-pressed="false" title="Map, slider and instruments on the left, results on the right">Side by side</button>
+    <button class="ghost" id="foldMap" aria-pressed="false" title="Fold away the map, the slider and the instruments, so the results have the whole window">Hide map</button>
+    <details class="menu" id="saveMenu"><summary>Save</summary><div>
+      <button id="print" disabled><b>Report</b><span>Chart, plan and tables: PDF or web page</span></button>
+      <button id="handover" disabled><b>Watch card</b><span>One page for whoever takes over: courses, limits, when to call you</span></button>
+      <button id="gpx" disabled><b>GPX</b><span>The route as named waypoints, for a chartplotter or navigation app</span></button>
+      <button id="kml" disabled><b>KML</b><span>For Google Earth</span></button>
+      <button id="csv" disabled><b>CSV</b><span>The hourly table for a spreadsheet</span></button>
+      <button id="voyage" disabled><b>Voyage file</b><span>The trip every few minutes, with wind, sea, sky and sails: for Sail Route Visualizer, a separate project to come</span></button>
+      <button id="passageOut"><b>Passage file</b><span>Places, boat and settings, to run again on fresh forecasts</span></button>
+      <button id="backup"><b>Back up everything</b><span>Trips with their results, routes, waypoints and tracks in one file, for another device</span></button>
+    </div></details>
+    <select class="look" data-look aria-label="Light or dark" title="Light or dark: Auto follows this device"></select>
+    <a href="guide.html" target="_blank">Guide</a>
+    <a class="localonly" href="/pages/salish-router_data_sources.html" target="_blank">Sources</a>
+    <a class="localonly" href="/pages/salish-router_build_health.html" target="_blank">Health</a>
+    <a class="localonly" href="/pages/salish-router_change_log.html" target="_blank">Changes</a>
+    <button class="ghost quit localonly" id="quit" title="Stop Sail Router Explorer's local helper (your downloaded data stays in the folder)">Quit</button>
+  </nav>
+</header>
+
+<main class="layout">
+  <aside class="panel" id="panel">
+    <div class="modes"><button data-mode="plan" class="on">Plan a passage</button><button data-mode="where">Where to go</button><button data-mode="manual">Build a route</button></div>
+    <section id="findBox" role="search">
+      <input type="search" id="find" placeholder="Search harbors, waypoints, trips" aria-label="Search harbors, waypoints, trips and routes" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <div id="found" hidden></div>
+    </section>
+    <section id="manual" class="manual-only" aria-label="Build a route"></section>
+    <section>
+      <div class="headrow"><h2>Where and when</h2><button class="link plan-only" id="startOver" title="Take the plan, its finish and its waypoints off, and start again. Your boat and settings stay">Clear plan</button></div>
+      <label id="regionBox" hidden>Region <select id="region" title="Its own charts, models, currents, places and saved settings"></select></label>
+      <label>From <span class="row"><select id="from"></select><button class="icon" data-pick="from" title="Choose the start on the map" aria-label="Choose the start on the map"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M8 15S3 9.8 3 6.2a5 5 0 0 1 10 0C13 9.8 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="6.2" r="1.7" fill="currentColor"/></svg></button><button class="icon" id="gps" title="Start from where I am now" aria-label="Start from where I am now"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M14 2 2 7.2l5 1.8 1.8 5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></span></label>
+      <div id="vias" class="plan-only"></div>
+      <p class="hint plan-only">Or tap the map to set the start, the finish or a place to pass.</p>
+      <button class="link plan-only" id="addVia">+ Add a waypoint to pass</button>
+      <label class="plan-only">To <span class="row"><select id="to"></select><button class="icon" data-pick="to" title="Choose the finish on the map" aria-label="Choose the finish on the map"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M8 15S3 9.8 3 6.2a5 5 0 0 1 10 0C13 9.8 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="6.2" r="1.7" fill="currentColor"/></svg></button><button class="icon" id="swap" title="Swap from and to">⇅</button></span></label>
+      <label class="plan-only">Depart <input type="datetime-local" id="depart"></label>
+      <div class="hint" id="tzHint"></div>
+      <details id="sweepBox" class="plan-only">
+        <summary>Not sure when? Find the best departure</summary>
+        <div class="grid2">
+          <label>Earliest <input type="datetime-local" id="swFrom"></label>
+          <label>Latest <input type="datetime-local" id="swTo"></label>
+          <label>Every <select id="swStep"><option value="30">30 min</option><option value="60" selected>1 h</option><option value="120">2 h</option></select></label>
+          <label>Best by <select id="swBy"><option value="hours">Shortest passage</option><option value="arrive">Earliest arrival</option><option value="motor">Least motoring</option><option value="comfort">Most comfortable</option></select></label>
+        </div>
+        <button id="sweep">Compare departures</button>
+      </details>
+      <div class="rowbtns" id="savedBox"><button id="libOpen" title="Every plan you've made, your routes, waypoints and tracks">Library <span class="hint" id="savedN"></span></button><button id="saveHere" title="The places, boat and every setting, with nothing worked out, to plan another day">Save this setup</button></div>
+    </section>
+
+    <section class="where-only">
+      <div class="hint">From the start above, every harbor in range, at every departure in the window (it can span days: each day's own daylight applies): which suit the conditions, and when to leave. <a href="#" id="dsReset">Reset to defaults</a></div>
+      <div class="grid2">
+        <label>Leave from <input type="datetime-local" id="dsFrom"></label>
+        <label>…until <input type="datetime-local" id="dsTo"></label>
+        <label>Arrive by (optional) <input type="datetime-local" id="dsArrive" title="A fixed latest arrival, on top of the daylight rule; leave empty to use daylight only"></label>
+        <label>At least (nm) <input type="number" id="dsMinNm" value="8" min="0" max="60" step="1" title="Leave out harbors closer than this (straight line)"></label>
+        <label>Every <select id="dsStep"><option value="60">1 h</option><option value="120" selected>2 h</option><option value="180">3 h</option></select></label>
+        <label>Rank by <select id="dsBy">
+          <option value="sailing" selected>Good sailing, in good time</option><option value="speed">Fastest average speed</option>
+          <option value="motor">Least motoring</option><option value="comfort">Most comfortable</option></select></label>
+        <label>At most (nm, straight line) <input type="number" id="dsMaxNm" value="35" min="5" max="120" step="5"></label>
+        <label>Passage at most (h) <input type="number" id="dsMaxH" value="10" min="2" max="48" step="1"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="dsReturn" checked> And back home (scored together: out and back)</label>
+      <div class="grid2" id="dsReturnBox">
+        <label>Return from <input type="datetime-local" id="drFrom"></label>
+        <label>…until <input type="datetime-local" id="drTo"></label>
+        <label>Home by (optional) <input type="datetime-local" id="drArrive" title="A fixed latest time home, on top of the daylight rule"></label>
+      </div>
+      <div class="hint" id="destEst"></div>
+    </section>
+
+    <section>
+      <h2>Boat and goal</h2>
+      <label>Boat <span class="row"><select id="boat"></select><label class="file icon" title="Load a polar file (.pol, .csv, .txt, .json)">⇪<input type="file" id="polarFile" accept=".pol,.csv,.txt,.json,.tsv"></label></span></label>
+      <div class="hint warn" id="boatWarn"></div>
+      <label>Route goal <select id="goal" title="Applies to every plan, departure search, destination search, sensitivity and Monte Carlo">
+        <option value="fastest">Fastest</option>
+        <option value="rules">Balanced: sail, motor by my rules</option>
+        <option value="sail" selected>Most sailing</option></select></label>
+      <div class="hint" id="goalHint"></div>
+      <label>Courses in <select id="north" title="Courses, COG and bearings, marked M or T. Wind directions in the tables are always true"><option value="magnetic">Magnetic (M), as the compass reads</option><option value="true">True (T)</option></select></label>
+    </section>
+
+    <div class="divider">More settings</div>
+    <section id="modelsSec" class="fold" data-fold="models">
+      <h2>Forecasts <span class="sum" id="sumModels"></span></h2>
+      <div class="right"><button class="link small" id="refresh" title="Check for newer model runs">check for newer</button></div>
+      <div class="mrow"><label for="windUse">Plan with</label><select id="windUse"><option value="forecast" selected>The wind forecast</option><option value="none">No wind forecast: a steady speed</option></select>
+        <div class="sub" id="steadyBox"><label for="steadyKn">Steady speed (kn)</label> <input type="number" id="steadyKn" class="inline" value="5" min="1" max="15" step="0.5"><div class="hint">Finds the quickest safe way by water at that speed, with the currents chosen below. Nothing is known of the wind, so nothing is said of it.</div></div></div>
+      <div class="mrow" id="windRow"><label>Wind</label><div><input type="hidden" id="windOrder"><div class="hint">Tick any. The plan uses, for each hour, the first ticked one that reaches it (↑ changes the order). “Compare the ticked models” plans with each one separately.</div><div id="windPicks"></div><div class="runs" id="windStatus"></div></div></div>
+      <details class="hint"><summary>The models: detail, newest runs, reach, download size</summary><div id="modelsHelp" class="scroll"></div></details>
+      <div class="mrow"><label for="curMode">Currents</label><select id="curMode"></select><div class="runs" id="curStatus"></div>
+        <div class="sub" id="smoothBox"><label for="smooth">Smooth model eddies</label><select id="smooth">
+          <option value="0">Off (as modeled)</option>
+          <option value="0.5">Light (0.5 km)</option>
+          <option value="1" selected>Medium (1 km)</option>
+          <option value="2">Strong (2 km)</option>
+        </select></div></div>
+      <div class="mrow" id="swellRow"><label for="swellMode">Swell</label><select id="swellMode"><option value="on">WaveWatch III 5 km (PacIOOS)</option><option value="off">No swell</option></select><div class="runs" id="swellStatus"></div></div>
+      <div class="mrow"><label for="refs">Ensemble</label><label class="check"><input type="checkbox" id="refs" checked> <span id="refsLabel">REFS</span></label><div class="runs" id="refsStatus"></div></div>
+      <div class="mrow" id="alsoRow"><label>Extras</label><div><label class="check" id="quarterRow"><input type="checkbox" id="quarter" checked> <span>15-minute wind<span id="quarterNote"></span></span></label>
+        <label class="check"><input type="checkbox" id="weather" checked> <span>Also weather: rain, visibility, cloud, pressure, lightning (with REFS ticked, also the chances of 20+ kt and fog)</span></label></div></div>
+      <details class="hint"><summary>Stored data and offline charts</summary><div class="hint" id="cacheLine"></div></details>
+    </section>
+
+    <section class="fold" data-fold="day">
+      <h2>Daylight <span class="sum" id="sumDay"></span></h2>
+      <label class="check"><input type="checkbox" id="dayArrive" checked> Arrive at least <input type="number" id="dayMargin" class="inline" value="2" min="0" max="6" step="0.5"> h before sunset</label>
+      <label class="check"><input type="checkbox" id="dayLeave" checked> Leave after sunrise</label>
+      <div class="hint" id="dayHint"></div>
+    </section>
+    <section class="fold" data-fold="boat">
+      <h2>Sails and engine <span class="sum" id="sumBoat"></span></h2>
+      <label class="check" id="kiteBox" hidden><input type="checkbox" id="kite" checked> <span id="kiteLabel">Fly the asymmetric when faster</span></label>
+      <details class="hint" id="sailBox" hidden><summary>Which sails for which wind</summary><div id="sailTable" class="scroll"></div></details>
+      <div class="grid2">
+        <label>Polar % <input type="number" id="eff" value="90" min="50" max="120" step="1" title="Scale the polar for a loaded cruising boat, fouling, sail choice"></label>
+        <label>Tack (s) <input type="number" id="tackS" value="45" min="0" max="300" step="5"></label>
+        <label title="Below this apparent wind the sails won't fill (light air downwind): that heading can't be sailed">Sails need apparent wind (kt) <input type="number" id="minAws" value="4" min="0" max="10" step="0.5"></label>
+      </div>
+      <div class="rules" id="motorRulesBox">
+        <div class="rules-h"><label class="check"><input type="checkbox" id="motor" checked> <b>Motor rules</b> (Balanced): motor when any ticked one applies</label></div>
+        <label class="rule"><input type="checkbox" id="mWindOn" checked> wind under <input type="number" id="motorTws" class="inline" value="5" min="0" max="20" step="0.5"> kt</label>
+        <label class="rule"><input type="checkbox" id="mVmgOn" checked> progress toward the mark under sail (VMG) under <input type="number" id="motorVmg" class="inline" value="2.5" min="0" max="8" step="0.1"> kn</label>
+        <label class="rule"><input type="checkbox" id="mSogOn" checked> the same over the ground, current included, under <input type="number" id="motorSog" class="inline" value="2" min="0" max="8" step="0.1"> kn</label>
+        <label class="rule"><input type="checkbox" id="mBelowOn"> best sailing speed in this wind under <input type="number" id="motorBelow" class="inline" value="4.5" min="0" max="8" step="0.1"> kn</label>
+        <label class="rule"><input type="checkbox" id="mFasterOn" checked> engine faster toward the mark by <input type="number" id="motorFaster" class="inline" value="2.5" min="0.5" max="6" step="0.5"> kn+</label>
+        <div class="hint">Once on, the engine stays on until the wind is clearly up (+2 kt / +0.5 kn); each switch costs 2 min.</div>
+        <button type="button" id="motorStd" hidden>Use the standard rules</button>
+      </div>
+      <div id="engineBox">
+        <label>Motor speed (kn) <input type="number" id="motorKn" value="6.0" min="2" max="10" step="0.1"></label>
+        <label>Fuel used (US gal per engine hour) <input type="number" id="fuelGph" value="1.0" min="0" max="20" step="0.1"></label>
+        <label class="check"><input type="checkbox" id="motorSail" checked> Motor-sail (main up, jib furled) when the wind is 35°+ off the bow</label>
+      </div>
+    </section>
+
+    <section class="fold" data-fold="limits">
+      <h2>Limits <span class="sum" id="sumLimits"></span></h2>
+      <div class="grid2">
+        <label>Clear of land (nm) <input type="number" id="clearNm" value="0.2" min="0" max="2" step="0.05"></label>
+        <label>Charted depth at least <select id="minDepth"><option value="0">Any depth</option><option value="36" selected>12 ft (3.6 m)</option><option value="54">18 ft (5.4 m)</option><option value="91">30 ft (9.1 m)</option><option value="182">60 ft (18.2 m)</option></select></label>
+        <label>Max gust (kt) <input type="number" id="maxGust" value="35" min="10" max="60" step="1"></label>
+        <label>Strongest current in narrows (kn) <input type="number" id="maxCur" value="5" min="0" max="16" step="0.5" title="No route through water within half a mile of a shore while the stream is stronger than this, with you or against you. 0: any"></label>
+        <label>Mast height above water (ft) <input type="number" id="airFt" value="0" min="0" max="250" step="1" title="From the waterline to the top of everything on the mast, aerials too. 0: not given, and bridges are only named"></label>
+        <label>Tide gate open under (kn) <input type="number" id="gateKn" value="1.5" min="0.2" max="6" step="0.1" title="Tide gates, in Results, shows the hours each place runs slower than this"></label>
+      </div>
+      <div class="hint">Also keeps off charted rocks, wrecks and obstructions with less water than that. Depths are at the chart's low-water datum. With a mast height, bridges and overhead wires on the way are checked with the tide.</div>
+      <h3>No-go zones</h3>
+      <div class="row3" id="nogoAdd"><button data-nogo="circle">Point</button><button data-nogo="box">Rectangle</button><button data-nogo="shape">Shape</button></div>
+      <details class="nogo-type"><summary>Type a position</summary><div class="row3"><label>Position<input type="text" id="nogoPos" placeholder="48 06.25 N 122 45.10 W" autocomplete="off"></label><label>Range (nm)<input type="text" id="nogoNm" inputmode="decimal" value="0.25"></label><button id="nogoType">Add</button></div><p class="hint warn" id="nogoSay" role="status"></p></details>
+      <div id="nogoList"></div>
+      <label class="check"><input type="checkbox" id="closedAreas" checked> Keep out of charted closed areas</label>
+      <div class="hint">Naval and security zones, no-entry reserves, fish and shellfish farms.</div>
+      <label class="check"><input type="checkbox" id="showShut"> Shade the water kept out of</label>
+      <div class="hint" id="shutNote"></div>
+      <label class="check"><input type="checkbox" id="avoidDanger" checked> Avoid dangerous wind against current</label>
+      <label class="check"><input type="checkbox" id="hold" checked> Allow waiting for a fair tide</label>
+      <details class="hint"><summary>How the search works</summary><div class="grid2">
+        <label>Time step (min) <select id="dtMin"><option>5</option><option selected>10</option><option>15</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" id="steady"> Steadier helm (penalize small course changes)</label>
+      </details>
+    </section>
+
+    <p class="hint caution">For planning, not navigation. Check the charts and official forecasts; the boat is your responsibility. <a href="guide.html#disclaimer" target="_blank">More</a></p>
+    <div class="go"><button class="primary" id="phoneGo">Plan route</button></div>
+    <span hidden><button id="plan"></button><button id="dest"></button><button id="destStop"></button></span>
+  </aside>
+
+  <section class="mapwrap">
+    <div id="map"></div>
+    <div class="fields" id="fieldBtns" role="group" aria-label="Show on the chart">
+      <button data-field="wind" aria-pressed="false" title="Wind barbs over the whole chart, at the timeline's time"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 14 L10 2 M10 2 L15 4 M8.4 4.8 L12 6.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg> Wind</button>
+      <button data-field="current" aria-pressed="false" title="The current as moving streaks, at the timeline's time"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M1 5 q3.5 -3 7 0 t7 0 M1 11 q3.5 -3 7 0 t7 0" fill="none" stroke="currentColor" stroke-width="1.7"/></svg> Current</button>
+      <button id="shipsBtn" aria-pressed="false" title="Ships by AIS, where they are now. Late, with gaps, and many boats send nothing"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 1.5 L12.5 14 L3.5 14 Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg> Ships</button>
+      <button id="keyBtn" aria-expanded="false" title="What the marks mean, and which lines to show">Key</button>
+      <button id="editBtn" title="Move, add or remove waypoints on this plan, and have it worked out again" hidden>Edit<span class="wide"> route</span></button>
+    </div>
+    <div class="srctag" id="srcTag" hidden></div>
+    <button id="fullBtn" aria-pressed="false" aria-label="Full map" title="Full map"><svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path class="out" d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/><path class="in" d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4"/></svg></button>
+    <div class="editbar" id="editBar" role="group" aria-label="Change the route" hidden></div>
+    <div class="maphint" id="maphint" hidden></div>
+    <div class="mapkey bare" id="mapKey">
+      <div class="keyhead"><b>Key</b><button class="link" id="keyClose" aria-label="Close the key">Close</button></div>
+      <div class="keyrow lines"><b>Show</b><button data-line="legs" aria-pressed="true" title="The plan to steer: numbered legs, lettered waypoints"><i class="dash"></i>Straight legs</button><button data-line="curve" aria-pressed="true" title="The track from the step-by-step search"><i class="dots"></i>Curving track</button><button data-line="drift" aria-pressed="false" title="Where each leg takes you on one compass heading, never corrected"><i class="drift"></i>Drift</button><button data-line="warn" aria-pressed="true" title="The warnings that have a place, numbered as in Results, in its text"><i class="warnmark"></i>Warnings</button><button data-line="bridges" aria-pressed="true" title="Bridges and overhead wires, with their clearance hour by hour: tap one"><i class="brmark"></i>Bridges</button><button data-line="notices" aria-pressed="true" title="The Coast Guard's notices to mariners: tap one for its words"><i class="ntmark"></i>Notices</button><button data-line="pilot" aria-pressed="false" title="Places NOAA's Coast Pilot writes about: tap one for its words"><i class="ntmark cp"></i>Coast Pilot</button></div>
+      <p id="noticesOld" class="nt-old" hidden></p>
+      <div class="keyrow"><b>Boat</b><span><i style="background:var(--sail)"></i>sailing</span><span><i style="background:var(--motor)"></i>motoring</span><span><i style="background:var(--hold)"></i>waiting</span></div>
+      <div class="keyrow"><b>Marks</b><span><i class="wpkey">A</i>waypoint</span><span><i class="legkey">1</i>leg</span><span><i class="ring" style="border-color:#2e7d4f"></i>tide gate, open</span><span><i class="ring" style="border-color:#b7791f"></i>rough</span><span><i class="ring" style="border-color:#b83227"></i>foul</span></div>
+      <div id="fieldKey" hidden></div>
+    </div>
+  </section>
+
+  <section class="drawer" id="drawer">
+    <div class="timeline">
+      <div class="fmbar"><span id="fmTime"></span><span class="fmr"><span class="dseg" id="fmAs" role="group" aria-label="Show on the panel"><button data-dials="1">Instruments</button><button data-dials="0">All figures</button></span><button id="fmStrip" aria-pressed="false">Strip chart</button><button id="fmDials" aria-pressed="false">Panel</button></span></div>
+      <input type="range" id="slider" aria-label="Time along the passage" min="0" max="1000" value="0" disabled>
+      <div class="dseg" id="dialsBar" role="group" aria-label="Show under the slider" hidden><button id="stripBtn" aria-pressed="true" title="Wind, gusts, speed and current along the passage, drawn under the slider">Strip chart</button><button id="dialKey">Dial key</button><button data-dials="1">Instruments</button><button data-dials="0">All figures</button></div>
+      <div class="readout" id="readout">Plan a route to see the conditions along it.</div>
+    </div>
+    <canvas id="chart" role="img" aria-label="Wind, gusts, speed over the ground and current along the passage" height="134" hidden></canvas>
+    <div class="tabs">
+      <h2 id="resTitle">Results</h2>
+      <span class="planchip" id="planChip"></span>
+      <button class="ghost tall" id="tall" aria-expanded="false" title="More room for the results, or back to the map">Larger</button>
+    </div>
+    <div class="stale" id="viewing" role="status" hidden></div>
+    <div class="stale" id="stale" hidden>Settings changed since this was planned. <button>Plan again</button></div>
+    <div class="results"><div class="rwrap">
+      <nav id="rnav" aria-label="Results"></nav>
+      <div class="rpage">
+      <div class="pagehead"><button type="button" id="pageBack" aria-label="Back to Results">‹ Results</button><h3 id="pageName"></h3></div>
+      <div class="toolbar seg" data-for="sure sensitivity compare montecarlo" hidden><span role="group" aria-label="How sure is it?"><button data-sure="sure">All three</button><button data-sure="sensitivity">Sensitivity</button><button data-sure="compare">Models</button><button data-sure="montecarlo">Monte Carlo</button></span></div>
+      <div class="rowsas seg"><span role="group" aria-label="Show the rows as"><button data-rowsas="table">Table</button><button data-rowsas="cards">Cards</button></span></div>
+      <div class="toolbar seg" data-for="legs hourly" hidden><span role="group" aria-label="Show the route"><button data-by="legs">By waypoint</button><button data-by="hourly">By the hour</button></span></div>
+      <div class="toolbar" data-for="sensitivity" hidden>
+        <p>What if you leave earlier, or the wind, current, boat or engine differ from the plan? About 25 what-ifs, one change at a time.</p>
+        <button class="primary" id="sensShort" disabled title="What if you leave at another time, or the wind, current, boat or engine differ. With the forecasts of the plan">Run the short version</button>
+        <button id="sens" disabled title="Also routes each wind model on its own; may ask to download them for the passage">Run in full, with every model</button>
+        <ul class="hint sens-about"><li><b>Short version</b>: every what-if, with the forecasts this plan used. Usually under a minute, with little or nothing to download. Enough for most trips.</li>
+          <li><b>In full</b>: the same, and also the trip planned with each wind model by itself (HRRR alone, RRFS alone…), to see whether they agree. It may download the models you don't have, and asks first.</li></ul>
+        <label class="check"><input type="checkbox" id="autoSens"> Run the short version after every plan <span class="hint">(off saves battery)</span></label>
+      </div>
+      <div class="toolbar" data-for="compare" hidden>
+        <p>A plan from each wind model ticked under Forecasts, then every route sailed in every model's wind.</p>
+        <button class="primary" id="cmp" title="Plans the passage with each ticked wind model on its own, side by side">Compare the ticked models</button>
+        <button id="chk" disabled title="The last three days' forecasts of these hours, made as far ahead as yours, against NOAA's buoys and shore stations">Check against real stations</button>
+      </div>
+      <div class="tabbody follow" id="checkOut" data-for="compare" hidden></div>
+      <div class="toolbar" data-for="montecarlo" hidden>
+        <p>The forecast won't be exactly right. This sails your plan on many simulated days, each a little different from the forecast, to show when you'd arrive and whether another route would do better.</p>
+        <button class="primary" id="mc" disabled>Run Monte Carlo</button>
+        <details><summary>Settings</summary>
+      <div class="grid2">
+        <label id="mcMethodBox">Wind differs by <select id="mcMethod" title="How the wind on each simulated day differs from the plan's">
+          <option value="both" selected>Other runs and random error</option>
+          <option value="mix">Other forecast runs only</option>
+          <option value="refs">Random error only</option></select></label>
+        <label>Simulated days <select id="mcN"><option>100</option><option selected>200</option><option>400</option></select></label>
+        <label>Older runs <select id="mcRuns" title="Earlier runs of the wind model, 6 h apart: how much the forecast has been moving"><option value="1">1</option><option value="2" selected>2</option><option value="4">4</option></select></label>
+        <label class="check" id="mcMembersBox" title="REFS's five members are five complete forecasts, each started a little differently. A big download outside Hawaiʻi: you're told the size first"><input type="checkbox" id="mcMembers"> Add REFS's five members as forecasts</label>
+        <label id="mcEddyBox">Eddies off by (km) <input type="number" id="mcEddy" min="0" max="40" step="0.5" title="How far the model's eddies may be from where it draws them (standard deviation each way)"></label>
+      </div>
+      <details class="hint"><summary>Finer settings</summary><div class="grid2">
+        <label>Centered on <select id="mcCentre"><option value="plan" selected>The planned wind</option><option value="refs">REFS mean</option></select></label>
+        <label id="mcWeightsBox">Runs weighted <select id="mcWeights"><option value="age" selected>By age</option><option value="equal">Equally</option></select></label>
+        <label>Wind error size (km) <input type="number" id="mcL" value="60" min="10" max="300" step="10" title="How far a wind error extends (correlation length)"></label>
+        <label>Error lasts (h) <input type="number" id="mcTau" value="6" min="1" max="24" step="1" title="How long a wind error persists (correlation time)"></label>
+      </div></details>
+        </details>
+      </div>
+      <div class="tabbody" id="tab-summary"></div>
+      <div class="tabbody" id="tab-legs" hidden></div>
+      <div class="toolbar" data-for="legs" hidden>
+        <label>An extra waypoint must save <select id="legGain" title="The plan uses the fewest straight legs, unless another waypoint saves at least this much. The chart below shows time against number of legs, to pick yourself."><option value="0">anything</option><option value="2">2 min</option><option value="5" selected>5 min</option><option value="10">10 min</option><option value="20">20 min</option></select></label>
+        <label>Legs, at most <select id="legMax"><option value="0" selected>no limit</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></label>
+      </div>
+      <div class="tabbody follow" id="legchoice" data-for="legs" hidden></div>
+      <div class="tabbody" id="tab-hourly" hidden></div>
+      <div class="tabbody" id="tab-sailed" hidden></div>
+      <div class="tabbody" id="tab-gates" hidden></div>
+      <div class="tabbody" id="tab-compare" hidden></div>
+      <div class="tabbody" id="tab-destinations" hidden></div>
+      <div class="tabbody" id="tab-departures" hidden></div>
+      <div class="tabbody" id="tab-sure" hidden></div>
+      <div class="tabbody" id="tab-sensitivity" hidden></div>
+      <div class="tabbody" id="tab-montecarlo" hidden></div>
+      <div class="tabbody" id="tab-details" hidden></div>
+      </div>
+      <p class="hint caution">For planning, not navigation. Check the charts and official forecasts; the boat is your responsibility. <a href="guide.html#disclaimer" target="_blank">More</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="views" aria-label="Views"><button data-view="plan">Plan</button><button data-view="map">Map</button><button data-view="results">Results</button></nav>
+
+<dialog id="libDlg" aria-labelledby="libTitle"></dialog>
+<dialog id="dlg">
+  <form method="dialog">
+    <h3 id="dlgTitle"></h3>
+    <div id="dlgBody"></div>
+    <menu><button value="cancel" class="ghost">Cancel</button><button value="ok" class="primary" id="dlgOk">Continue</button></menu>
+  </form>
+</dialog>
+
+<script src="vendor/leaflet.min.js?v=20270102055014"></script>
+<script type="module" src="js/app.js?v=20270102055014"></script>
+</body>
+</html>

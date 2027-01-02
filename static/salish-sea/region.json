@@ -1,0 +1,87 @@
+{
+ "region": "salish-sea",
+ "label": "Salish Sea",
+ "tz": "America/Los_Angeles",
+ "tzLabel": "Pacific time",
+ "bbox": {
+  "latMin": 46.8,
+  "latMax": 49.3,
+  "lonMin": -125.4,
+  "lonMax": -121.7
+ },
+ "projectionRefLat": 48.05,
+ "hiresGrid": {
+  "lat0": 46.8,
+  "dlat": 0.025,
+  "ny": 101,
+  "lon0": -125.4,
+  "dlon": 0.035,
+  "nx": 107
+ },
+ "magvar": 15.2,
+ "magvarNote": "degrees east, Puget Sound / San Juans, 2026 (Wind Volume Explorer passage.js)",
+ "home": {
+  "lat": 48.05,
+  "lon": -122.75,
+  "zoom": 9
+ },
+ "defaults": {
+  "from": "Shilshole Bay Marina",
+  "to": "Port Townsend (Point Hudson)",
+  "wind": "hrrr",
+  "refs": false
+ },
+ "models": [
+  "hrrr",
+  "hrdps",
+  "rrfs",
+  "ecmwf",
+  "gfs",
+  "refs",
+  "chances",
+  "refsm1",
+  "refsm2",
+  "refsm3",
+  "refsm4",
+  "refsm5"
+ ],
+ "windStations": [
+  ["46088", "New Dungeness buoy", 48.332, -123.179],
+  ["46087", "Neah Bay buoy", 48.493, -124.727],
+  ["46120", "Point Wells buoy", 47.761, -122.397],
+  ["SISW1", "Smith Island", 48.318, -122.843],
+  ["PTWW1", "Port Townsend", 48.112, -122.76],
+  ["PTAW1", "Port Angeles", 48.125, -123.441],
+  ["FRDW1", "Friday Harbor", 48.545, -123.013],
+  ["WPOW1", "West Point", 47.662, -122.436],
+  ["KNUW", "Whidbey Island airfield", 48.35, -122.65],
+  ["KORS", "Orcas airport", 48.71, -122.91],
+  ["KCLM", "Port Angeles airport", 48.12, -123.51],
+  ["KPAE", "Everett airport", 47.92, -122.28],
+  ["KBLI", "Bellingham airport", 48.8, -122.54],
+  ["KOLM", "Olympia airport", 46.97, -122.9]
+ ],
+ "currentModel": "sscofs",
+ "fetch": {
+  "file": "fetch.u16.gz",
+  "units": "0.1 km",
+  "ndir": 16,
+  "dirs": "from-direction, 0 = north, clockwise",
+  "x0": -137.6685,
+  "y0": -138.2175,
+  "dxy": 1.0,
+  "nx": 276,
+  "ny": 277,
+  "openExtraKm": 300.0,
+  "capKm": 600.0,
+  "note": "open water beyond the grid: distance to the edge + openExtraKm, capped"
+ },
+ "credit": "Land/water grid, fetch, places and current predictions from Wind Volume Explorer (NOAA ENC, GSHHG, NOAA CO-OPS).",
+ "eddies": {
+  "km": 1,
+  "corrKm": 12,
+  "near": 0.5,
+  "strength": 0.15,
+  "note": "how far the current model's eddies may be off (sd each way; at most `near` of the distance to land), over what distance they move alike, and how much stronger or weaker they may be (sd): with the ±15% on all currents, close to the spread of this model's peaks against NOAA's at 82 stations (30 Dec 2026)"
+ }
+}

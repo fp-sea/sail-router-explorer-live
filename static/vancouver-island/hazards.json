@@ -1,0 +1,13 @@
+{
+ "nx": 2271,
+ "ny": 1770,
+ "depthFile": "hazard-depth.u8.gz",
+ "dangerFile": "hazard-danger.u8.gz",
+ "listFile": "dangers.json.gz",
+ "chart": false,
+ "units": "tenths of a metre below chart datum, estimated; 255 = not known (depth) or none (danger)",
+ "charted": "an older NOAA depth model",
+ "keepKm": 0.09,
+ "dangers": 9520,
+ "source": "NOAA NCEI British Columbia 3 arc-second elevation model (2013), less 3.1 m for chart datum and less a tenth; rocks, reefs and islets as mapped in OpenStreetMap (\u00a9 OpenStreetMap contributors, ODbL). Not a chart; not for navigation"
+}
